@@ -30,7 +30,18 @@ Pass the directory and JDK path to the packaging script. The script can also use
 ./tools/Build-Windows.ps1 -JavaHome 'C:\path\to\jdk-21' -PdfDependencies 'C:\path\to\jars'
 ~~~
 
-Run `artifacts/ContextSift-Setup.exe` to install for the current user. Launch **ContextSift** from Start. The build includes the .NET Desktop runtime and Java PDF reader. The installer is unsigned. For distribution under your own publisher identity, sign the installer and application with your Authenticode certificate and timestamp them. Saved pages are under `%LOCALAPPDATA%\ContextSift\Pages`.
+Run `artifacts/ContextSift-Setup.exe` to install for the current user. Launch **ContextSift** from Start. The build includes the .NET Desktop runtime and Java PDF reader. Saved pages are under `%LOCALAPPDATA%\ContextSift\Pages`.
+
+### Signing for public Windows downloads
+
+The default build is unsigned. For direct GitHub downloads, use a public-trust signing identity from [Microsoft Artifact Signing](https://learn.microsoft.com/azure/artifact-signing/quickstart) or a trusted commercial code-signing provider. A valid signature displays a verified publisher. Microsoft Defender SmartScreen can still flag a newly published download while it builds reputation.
+
+After the signing provider verifies your identity, use the Windows SDK x64 SignTool with one of these options:
+
+- For Microsoft Artifact Signing, pass `-SignToolPath`, `-ArtifactSigningDlibPath`, and `-ArtifactSigningMetadataPath`. Use the client library and metadata for your account and certificate profile.
+- For a code-signing certificate in your Windows user certificate store, pass `-SignToolPath`, `-SigningCertificateThumbprint`, and `-TimestampUrl` from your provider's documentation.
+
+The build signs and verifies the ContextSift app and uninstaller before packing them. It then signs and verifies the installer. Publish the signed installer after the signing step so GitHub records the checksum for the final bytes that the updater will download.
 
 ### Windows updates
 

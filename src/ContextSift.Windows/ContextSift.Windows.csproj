@@ -4,8 +4,10 @@
     <OutputType>WinExe</OutputType>
     <UseWPF>true</UseWPF>
     <AssemblyName>ContextSift</AssemblyName>
-    <Version>1.1.0</Version>
+    <Version>1.1.1</Version>
+    <ApplicationIcon>Assets/ContextSift.ico</ApplicationIcon>
     <StartupObject>ContextSift.Windows.Program</StartupObject>
   </PropertyGroup>
   <ItemGroup><ProjectReference Include="../ContextSift.Core/ContextSift.Core.csproj" /></ItemGroup>
+  <ItemGroup><Resource Include="Assets/ContextSift.ico" /></ItemGroup>
 </Project>

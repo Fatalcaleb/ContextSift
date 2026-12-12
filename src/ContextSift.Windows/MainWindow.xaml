@@ -1,7 +1,7 @@
 <Window x:Class="ContextSift.Windows.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="ContextSift" Width="1240" Height="820" MinWidth="790" MinHeight="580"
+        Title="ContextSift" Icon="Assets/ContextSift.ico" Width="1240" Height="820" MinWidth="790" MinHeight="580"
         WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" FontSize="14"
         Background="#EDF1F6" UseLayoutRounding="True" SnapsToDevicePixels="True"
         AllowDrop="True" PreviewDragOver="OnDragOver" PreviewDragLeave="OnDragLeave" PreviewDrop="OnDrop"
@@ -133,6 +133,7 @@
             <DockPanel>
                 <Button x:Name="UpdatesButton" DockPanel.Dock="Right" Content="Updates" Click="UpdatesClick"
                         Background="#253C60" BorderBrush="#8298B8" Foreground="White"/>
+                <Image Source="Assets/ContextSift.ico" DockPanel.Dock="Left" Width="26" Height="26" Margin="0,0,8,0"/>
                 <TextBlock Text="ContextSift" Foreground="White" FontSize="25" FontWeight="SemiBold" VerticalAlignment="Center"
                            AutomationProperties.HeadingLevel="Level1"/>
             </DockPanel>
