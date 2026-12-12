@@ -1,0 +1,34 @@
+<Window x:Class="ContextSift.Windows.UpdateWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ContextSift updates" Width="460" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" FontFamily="Segoe UI" FontSize="14"
+        Background="#FFFFFF" Foreground="#18283D">
+    <StackPanel Margin="22">
+        <TextBlock Text="ContextSift updates" FontSize="24" FontWeight="SemiBold" AutomationProperties.HeadingLevel="Level1"/>
+        <TextBlock x:Name="InstalledText" Margin="0,4,0,16" Foreground="#4F6076"/>
+        <Expander Header="Authentication for a private release" Margin="0,0,0,8">
+        <StackPanel Margin="0,9,0,0">
+        <Label Content="GitHub update token" Target="{Binding ElementName=TokenBox}" Padding="0,0,0,5" FontWeight="SemiBold"/>
+        <PasswordBox x:Name="TokenBox" MinHeight="34" Padding="7,5" MaxLength="512" PasswordChanged="TokenChanged"
+                     AutomationProperties.Name="GitHub update token"/>
+        <TextBlock TextWrapping="Wrap" Margin="0,6,0,10" Foreground="#4F6076">
+            Use a fine-grained token with read access to ContextSift repository contents.
+            <Hyperlink Click="OpenTokenSettings">Create a GitHub token</Hyperlink>
+        </TextBlock>
+        <CheckBox x:Name="Remember" Content="Remember token and check at startup" Margin="0,0,0,8"/>
+        <Button x:Name="ForgetButton" Content="Forget saved token" Click="ForgetClick"
+                HorizontalAlignment="Left" Visibility="Collapsed" Padding="8,4" Margin="0,0,0,8"/>
+        </StackPanel>
+        </Expander>
+        <TextBlock x:Name="UpdateStatus" TextWrapping="Wrap" Margin="0,6,0,10" AutomationProperties.LiveSetting="Polite"/>
+        <ProgressBar x:Name="DownloadProgress" Height="6" Minimum="0" Maximum="100" Margin="0,0,0,12"
+                     Visibility="Collapsed" AutomationProperties.Name="Update progress"/>
+        <WrapPanel HorizontalAlignment="Right">
+            <Button x:Name="CheckButton" Content="Check for updates" Click="CheckClick" Padding="12,8" Margin="0,0,7,0"/>
+            <Button x:Name="InstallButton" Content="Download and install" Click="InstallClick" Padding="12,8" Margin="0,0,7,0"
+                    Background="#274E9A" Foreground="White" BorderBrush="#274E9A" Visibility="Collapsed"/>
+            <Button Content="Close" Click="CloseClick" Padding="12,8"/>
+        </WrapPanel>
+    </StackPanel>
+</Window>

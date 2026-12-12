@@ -28,6 +28,27 @@ public partial class MainWindow : Window
         InitializeComponent();
     }
 
+    private void UpdatesClick(object sender, RoutedEventArgs args) => new UpdateWindow { Owner = this }.ShowDialog();
+
+    internal async Task CheckForUpdateOnStartupAsync()
+    {
+        try
+        {
+            var token = UpdateCredentials.Read() ?? "";
+            using var updater = new GitHubUpdater();
+            if (await updater.CheckAsync(UpdateWindow.InstalledVersion, token, CancellationToken.None) is { } latest)
+            {
+                UpdatesButton.Content = "Update available";
+                UpdatesButton.ToolTip = $"ContextSift {latest.Version} is available";
+            }
+        }
+        catch (Exception error) when (error is System.ComponentModel.Win32Exception or InvalidDataException or IOException or
+                                      System.Net.Http.HttpRequestException or OperationCanceledException or System.Text.Json.JsonException)
+        {
+            // Startup checks should never interrupt offline use. The update dialog shows errors on demand.
+        }
+    }
+
     private async void BrowseClick(object sender, RoutedEventArgs args)
     {
         if (busy)

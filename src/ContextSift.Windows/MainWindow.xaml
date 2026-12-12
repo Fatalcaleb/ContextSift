@@ -129,9 +129,13 @@
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <Border Background="#142744" Padding="25,14">
-            <TextBlock Text="ContextSift" Foreground="White" FontSize="25" FontWeight="SemiBold"
-                       AutomationProperties.HeadingLevel="Level1"/>
+        <Border Background="#142744" Padding="25,10">
+            <DockPanel>
+                <Button x:Name="UpdatesButton" DockPanel.Dock="Right" Content="Updates" Click="UpdatesClick"
+                        Background="#253C60" BorderBrush="#8298B8" Foreground="White"/>
+                <TextBlock Text="ContextSift" Foreground="White" FontSize="25" FontWeight="SemiBold" VerticalAlignment="Center"
+                           AutomationProperties.HeadingLevel="Level1"/>
+            </DockPanel>
         </Border>
 
         <Grid Grid.Row="1" Margin="20,18,20,14">

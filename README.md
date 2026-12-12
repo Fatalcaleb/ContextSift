@@ -32,6 +32,14 @@ Pass the directory and JDK path to the packaging script. The script can also use
 
 Run `artifacts/ContextSift-Setup.exe` to install for the current user. Launch **ContextSift** from Start. The build includes the .NET Desktop runtime and Java PDF reader. The installer is unsigned. For distribution under your own publisher identity, sign the installer and application with your Authenticode certificate and timestamp them. Saved pages are under `%LOCALAPPDATA%\ContextSift\Pages`.
 
+### Windows updates
+
+Install an updater-enabled Windows build once using the setup file. ContextSift checks GitHub Releases at startup and on demand from **Updates**. When a newer stable release is available, choose **Download and install**. ContextSift checks the download size and GitHub's SHA-256 digest before launching the installer. The installed app closes and reopens after the update. Saved pages remain in their own directory.
+
+Public releases require no token. For the private repository, open **Authentication for a private release** and enter a fine-grained GitHub personal access token scoped to `Fatalcaleb/ContextSift` with **Contents: Read-only**. **Remember token and check at startup** saves the token in Windows Credential Manager. GitHub asset redirects never receive the token. Documents and saved pages are available offline.
+
+To publish a Windows update, bump `<Version>` in `ContextSift.Windows.csproj`, rebuild and verify the installer, and [publish a GitHub Release](https://github.com/Fatalcaleb/ContextSift/releases/new). Use a stable tag matching the built version (for example, `v1.2.0`) and attach `ContextSift-Setup.exe` under that exact name. A commit, tag by itself, or source-code ZIP is insufficient. Keep the previous installer available for recovery. A separate public distribution repository can be used by pointing `GitHubUpdater.Repository` at it before building the initial installer.
+
 ## Build Android
 
 Android 15 (API 35) or newer enables the platform PDF text extractor. Install the .NET 9 SDK, the `android` workload, Android SDK Platform 35 and its build tools, and the JDK required by the workload (JDK 17 for the .NET 9 API 35 workload used here).

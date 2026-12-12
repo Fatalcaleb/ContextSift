@@ -9,3 +9,5 @@
 | iPhone | The iOS 18.2 target compiled against the installed managed SDK. | App bundling, signing, and execution require a Mac with Xcode and an Apple simulator or device. |
 
 For an on-device acceptance run, use the four generated documents, open a source reference, copy an excerpt, and export both formats. Generate a brief with an absent term and with a tight word budget. Import a public article, switch the device to airplane mode, and reopen the saved article with different focus terms.
+
+The Windows updater verification uses simulated GitHub API and asset responses. It checks stable-version comparison, public and token-authenticated release checks, token stripping on asset redirects, exact installer bytes, rejection of untrusted redirects and corrupt downloads, and cleanup after failure or cancellation. The setup executable was also extracted and its payload version checked. A live GitHub upgrade and normal per-user installation were outside the offline smoke test.

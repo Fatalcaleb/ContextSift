@@ -20,6 +20,7 @@ internal static class WindowsVerification
             window.ClipboardWrite = text => clipboard = text;
         }
         string ReadClipboard() => nativeClipboard ? Clipboard.GetText() : clipboard;
+        await UpdateVerification.RunAsync(folder);
 
         Require(window.EmptyState.Visibility == Visibility.Visible && window.OutputActions.Visibility == Visibility.Collapsed,
             "The empty brief shows export actions or lacks guidance.");
@@ -89,6 +90,7 @@ internal static class WindowsVerification
 
         File.WriteAllText(Path.Combine(folder, "windows-ui-result.txt"),
             "PASS: WPF TXT/Markdown/DOCX/PDF imports, source tabs, empty state, custom limit visibility, source highlight and close, excerpt copy, paste, brief copy, both exports, long-document focus, missing focus, PDF page 2 and scanned-PDF feedback.\n" +
+            "PASS: GitHub update fixtures for public and private access, HTTPS redirects, version comparison, cancellation, download integrity, and partial-file cleanup.\n" +
             (nativeClipboard ? "Native Windows clipboard passed." : "The sandbox denied native clipboard access. Paste input and copy payloads passed with an in-process clipboard."));
     }
 

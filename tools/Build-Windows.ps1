@@ -41,10 +41,15 @@ if (!(Test-Path -LiteralPath $runtime)) {
 Copy-Item -LiteralPath 'THIRD-PARTY.md' -Destination $out -Force
 $csc = Join-Path $env:windir 'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
 $setupSource = Join-Path $PSScriptRoot 'Setup.cs'
-& $csc /nologo /target:winexe /platform:x64 /optimize+ /define:UNINSTALLER "/out:$out/Uninstall.exe" /r:System.Windows.Forms.dll $setupSource
+$project = [xml](Get-Content 'src/ContextSift.Windows/ContextSift.Windows.csproj' -Raw)
+$version = $project.Project.PropertyGroup.Version
+if ($version -cnotmatch '^\d+\.\d+\.\d+$') { throw 'Set a three-part Windows version in the project file.' }
+$versionSource = Join-Path $work 'SetupVersion.cs'
+Set-Content -LiteralPath $versionSource -Value "[assembly: System.Reflection.AssemblyVersion(`"$version.0`" )]" -Encoding utf8
+& $csc /nologo /target:winexe /platform:x64 /optimize+ /define:UNINSTALLER "/out:$out/Uninstall.exe" /r:System.Windows.Forms.dll $setupSource $versionSource
 $zip = Join-Path $work 'payload.zip'
 if (Test-Path -LiteralPath $zip) { Remove-Item -LiteralPath $zip }
 [IO.Compression.ZipFile]::CreateFromDirectory($out, $zip, [IO.Compression.CompressionLevel]::Optimal, $false)
 $setup = Join-Path $root 'artifacts/ContextSift-Setup.exe'
-& $csc /nologo /target:winexe /platform:x64 /optimize+ "/out:$setup" "/resource:$zip,ContextSift.Payload" /r:System.Windows.Forms.dll /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll /r:Microsoft.CSharp.dll $setupSource
+& $csc /nologo /target:winexe /platform:x64 /optimize+ "/out:$setup" "/resource:$zip,ContextSift.Payload" /r:System.Windows.Forms.dll /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll /r:Microsoft.CSharp.dll $setupSource $versionSource
 Write-Output $setup

@@ -28,8 +28,12 @@ internal static class Program
                 app.Shutdown(code);
             };
         }
-        else if (args is [var path] && System.IO.File.Exists(path))
-            window.Loaded += async (_, _) => await window.ImportFileAsync(path);
+        else
+        {
+            window.Loaded += async (_, _) => await window.CheckForUpdateOnStartupAsync();
+            if (args is [var path] && System.IO.File.Exists(path))
+                window.Loaded += async (_, _) => await window.ImportFileAsync(path);
+        }
         return app.Run(window);
     }
 }
