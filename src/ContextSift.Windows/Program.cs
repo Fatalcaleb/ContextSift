@@ -18,6 +18,11 @@ internal static class Program
         var window = new MainWindow();
         if (args is ["--verify", var folder])
         {
+            if (UsesStoreUpdates && Environment.GetEnvironmentVariable("CONTEXTSIFT_CAPTURE_UI") == "1")
+            {
+                window.Width = 1440;
+                window.Height = 850;
+            }
             app.ShutdownMode = ShutdownMode.OnExplicitShutdown;
             window.Loaded += async (_, _) =>
             {
