@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0-ios18.2</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <SupportedOSPlatformVersion>16.0</SupportedOSPlatformVersion>
+    <ApplicationId>com.contextsift.app</ApplicationId>
+    <ApplicationTitle>ContextSift</ApplicationTitle>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../ContextSift.Core/ContextSift.Core.csproj" />
+    <Compile Include="../ContextSift.Mobile/Workflow.cs" Link="Workflow.cs" />
+  </ItemGroup>
+</Project>

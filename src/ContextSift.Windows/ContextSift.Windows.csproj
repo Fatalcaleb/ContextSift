@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>ContextSift</AssemblyName>
+    <StartupObject>ContextSift.Windows.Program</StartupObject>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="../ContextSift.Core/ContextSift.Core.csproj" /></ItemGroup>
+</Project>

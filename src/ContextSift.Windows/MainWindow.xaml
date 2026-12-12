@@ -1,0 +1,111 @@
+<Window x:Class="ContextSift.Windows.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ContextSift" Width="1150" Height="790" MinWidth="850" MinHeight="600"
+        WindowStartupLocation="CenterScreen" Background="#F3F6F8" FontFamily="Segoe UI" FontSize="14"
+        AllowDrop="True" PreviewDragOver="OnDragOver" PreviewDrop="OnDrop">
+    <Window.Resources>
+        <SolidColorBrush x:Key="Ink" Color="#122C3D"/>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="12,7"/>
+            <Setter Property="Margin" Value="0,0,7,0"/>
+            <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="7,6"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+    </Window.Resources>
+    <Grid Margin="26,19,26,24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <DockPanel Margin="0,0,0,17" LastChildFill="False">
+            <TextBlock Text="ContextSift" FontSize="32" FontWeight="Bold" DockPanel.Dock="Left"/>
+            <TextBlock Text="Document and web briefs" VerticalAlignment="Center" Margin="18,3,0,0" Foreground="#506979"/>
+        </DockPanel>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="340"/>
+                <ColumnDefinition Width="18"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Border CornerRadius="10" Background="White" BorderBrush="#D7E1E8" BorderThickness="1">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel x:Name="Inputs" Margin="19">
+                        <TextBlock Text="Source" FontSize="20" FontWeight="SemiBold"/>
+                        <Button x:Name="BrowseButton" Click="BrowseClick" Margin="0,10,0,5" HorizontalContentAlignment="Left"
+                                Content="Choose a file…"/>
+                        <TextBlock Text="Drop a PDF, DOCX, TXT, or Markdown file anywhere in this window." Foreground="#506979"/>
+                        <Label Content="Or paste text" Target="{Binding ElementName=PasteBox}" Padding="0,15,0,4"/>
+                        <TextBox x:Name="PasteBox" AcceptsReturn="True" TextWrapping="Wrap" Height="90" MaxLength="5000000"
+                                 VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" TextChanged="PasteChanged"/>
+                        <Label Content="Public website URL" Target="{Binding ElementName=UrlBox}" Padding="0,15,0,4"/>
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Content="Import" Click="WebClick" Margin="7,0,0,0"/>
+                            <TextBox x:Name="UrlBox" AutomationProperties.Name="Public website URL" MaxLength="2048"/>
+                        </DockPanel>
+                        <Button Content="Open a saved page…" Click="SavedClick" HorizontalAlignment="Left" Margin="0,8,0,0"/>
+                        <Border BorderBrush="#D7E1E8" BorderThickness="0,1,0,0" Margin="0,17,0,13"/>
+                        <Label Content="Focus terms (optional)" Target="{Binding ElementName=FocusBox}" Padding="0,0,0,4"/>
+                        <TextBox x:Name="FocusBox" AutomationProperties.Name="Focus terms" AcceptsReturn="True" TextWrapping="Wrap"
+                                 Height="55" MaxLength="1000" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto"/>
+                        <TextBlock Text="Separate keywords or phrases with commas." Foreground="#506979" Margin="0,4,0,0"/>
+                        <Label Content="Length" Target="{Binding ElementName=LengthBox}" Padding="0,12,0,4"/>
+                        <DockPanel>
+                            <TextBox x:Name="CustomBox" DockPanel.Dock="Right" Width="76" Margin="7,0,0,0"
+                                     Text="300" MaxLength="5" IsEnabled="False" AutomationProperties.Name="Custom word limit"/>
+                            <ComboBox x:Name="LengthBox" SelectedIndex="1" SelectionChanged="LengthChanged" MinHeight="34"
+                                      AutomationProperties.Name="Brief length">
+                                <ComboBoxItem Content="Short · 120 words"/>
+                                <ComboBoxItem Content="Standard · 300 words"/>
+                                <ComboBoxItem Content="Detailed · 650 words"/>
+                                <ComboBoxItem Content="Custom word limit"/>
+                            </ComboBox>
+                        </DockPanel>
+                        <Button Content="Generate brief" Click="GenerateClick" Margin="0,13,0,0" Padding="14,9"
+                                Background="#C8EFE7" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="Status" Margin="0,10,0,0" Foreground="#506979"
+                                   AutomationProperties.LiveSetting="Polite"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+            <Border Grid.Column="2" CornerRadius="10" Background="White" BorderBrush="#D7E1E8" BorderThickness="1">
+                <Grid Margin="20,17">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel>
+                        <TextBlock x:Name="BriefTitle" FontSize="24" FontWeight="SemiBold" Text="Brief"/>
+                        <TextBlock x:Name="Counts" Foreground="#506979" Margin="0,4,0,0"/>
+                        <WrapPanel x:Name="OutputActions" Margin="0,11,0,0" IsEnabled="False">
+                            <Button Content="Copy brief" Click="CopyBriefClick"/>
+                            <Button Content="Export TXT" Click="ExportTextClick"/>
+                            <Button Content="Export Markdown" Click="ExportMarkdownClick"/>
+                        </WrapPanel>
+                        <TextBlock x:Name="Messages" Foreground="#744B0D" Margin="0,9,0,0" MaxHeight="120"
+                                   AutomationProperties.LiveSetting="Polite"/>
+                    </StackPanel>
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="0,8,0,0">
+                        <StackPanel x:Name="Excerpts"/>
+                    </ScrollViewer>
+                    <Expander Grid.Row="2" x:Name="ContextPanel" Visibility="Collapsed" Header="Source excerpt and surrounding text"
+                              Margin="0,10,0,0" Background="#EEF5F7" Padding="9">
+                        <DockPanel Margin="8">
+                            <TextBlock DockPanel.Dock="Top" x:Name="ContextReference" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                            <TextBox x:Name="ContextText" IsReadOnly="True" VerticalContentAlignment="Top" Height="160"
+                                     AutomationProperties.Name="Source context" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
+                        </DockPanel>
+                    </Expander>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

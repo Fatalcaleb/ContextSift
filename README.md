@@ -39,7 +39,7 @@ dotnet workload install android
 dotnet build src/ContextSift.Android -c Release -p:AndroidSdkDirectory=C:\path\to\Android\Sdk -p:JavaSdkDirectory=C:\path\to\jdk-17
 ~~~
 
-The APK is under `src/ContextSift.Android/bin/Release/net9.0-android35.0`. Use `adb install -r <signed-apk>` or open a signed copy on the device. For distribution, use a dedicated signing keystore and the Android MSBuild signing properties. Keep the keystore and credentials outside version control. Use a local source and a local export destination when testing in airplane mode.
+The APK is under `src/ContextSift.Android/bin/Release/net9.0-android35.0/`. Add `-p:RuntimeIdentifier=android-arm64` to build for ARM64 phones only, or `-p:RuntimeIdentifier=android-x64` for an x64 emulator. The delivered ARM64 APK uses a development signing key for sideloading. Use `adb install -r <signed-apk>` or open it on the device. For distribution, use a dedicated signing keystore and the Android MSBuild signing properties. Keep the keystore and credentials outside version control. Use a local source and a local export destination when testing in airplane mode.
 
 ## Build iPhone
 

@@ -1,0 +1,8 @@
+<resources>
+  <style name="ContextSiftTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+    <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+    <item name="android:colorAccent">#007C72</item>
+    <item name="android:windowLightStatusBar">true</item>
+    <item name="android:statusBarColor">#F5F9FA</item>
+  </style>
+</resources>

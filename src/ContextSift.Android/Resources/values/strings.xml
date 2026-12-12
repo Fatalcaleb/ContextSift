@@ -1,0 +1,8 @@
+<resources>
+  <string-array name="brief_lengths">
+    <item>Short · 120 words</item>
+    <item>Standard · 300 words</item>
+    <item>Detailed · 650 words</item>
+    <item>Custom word limit</item>
+  </string-array>
+</resources>
