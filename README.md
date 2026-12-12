@@ -8,6 +8,8 @@ ContextSift creates compact, source-linked briefs from PDF, DOCX, TXT, Markdown,
 2. Enter optional keywords or phrases separated by commas. Choose **Short** (120 words), **Standard** (300), **Detailed** (650), or a custom budget from 1 to 10,000.
 3. Select **Generate brief**. Select a citation to see the source block and nearby text. **Copy excerpt** includes the source title and citation. **Copy brief**, **Export TXT**, and **Export Markdown** produce portable text with references.
 
+On Windows, use the **File**, **Paste**, or **Web** tab to choose a source. The **Export** menu offers plain text and Markdown. Keyboard shortcuts are **Ctrl+O** to open a file, **Ctrl+Enter** to generate a brief, **Ctrl+Shift+C** to copy it, and **Esc** to close the source context and return to the reference.
+
 The budget includes the title, focus line, section headings, and references. The app skips excerpts that cannot fit intact. It displays a message when the title and source details alone exceed the selected limit. Most source references identify the source heading and numbered block. PDF references also give the physical page number.
 
 Web import fetches HTML after you press **Import**. It caps the response body at 4 MB, the chain at four redirects, and the request at 20 seconds. It validates the destination, connects directly to the checked public address, and revalidates redirects. The cache stores extracted text, source references, and the public URL. Signed-in pages and pages that require script rendering may be unavailable.
