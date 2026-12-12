@@ -26,6 +26,8 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        if (Program.UsesStoreUpdates)
+            UpdatesButton.Visibility = Visibility.Collapsed;
     }
 
     private void UpdatesClick(object sender, RoutedEventArgs args) => new UpdateWindow { Owner = this }.ShowDialog();

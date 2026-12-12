@@ -43,6 +43,8 @@ After the signing provider verifies your identity, use the Windows SDK x64 SignT
 
 The build signs and verifies the ContextSift app and uninstaller before packing them. It then signs and verifies the installer. Publish the signed installer after the signing step so GitHub records the checksum for the final bytes that the updater will download.
 
+For the separately packaged Microsoft Store edition, see [Microsoft Store submission](STORE.md).
+
 ### Windows updates
 
 Install an updater-enabled Windows build once using the setup file. ContextSift checks GitHub Releases at startup and on demand from **Updates**. When a newer stable release is available, choose **Download and install**. ContextSift checks the download size and GitHub's SHA-256 digest before launching the installer. The installed app closes and reopens after the update. Saved pages remain in their own directory.

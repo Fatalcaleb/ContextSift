@@ -6,7 +6,8 @@ param(
     [string]$SigningCertificateThumbprint = "",
     [string]$ArtifactSigningDlibPath = "",
     [string]$ArtifactSigningMetadataPath = "",
-    [string]$TimestampUrl = ""
+    [string]$TimestampUrl = "",
+    [switch]$StorePayload
 )
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
@@ -38,16 +39,17 @@ function Protect-Executable([string]$File) {
     & $SignToolPath sign /fd SHA256 /tr $TimestampUrl /td SHA256 @signArguments $File
     & $SignToolPath verify /pa /tw $File
 }
-$out = Join-Path $root 'artifacts/windows-x64'
+$out = Join-Path $root $(if ($StorePayload) { 'artifacts/windows-store-x64' } else { 'artifacts/windows-x64' })
 $pdf = Join-Path $out 'pdf'
 $lib = Join-Path $pdf 'lib'
 $runtime = Join-Path $pdf 'runtime'
-$work = Join-Path $root 'artifacts/windows-build'
+$work = Join-Path $root $(if ($StorePayload) { 'artifacts/windows-store-build' } else { 'artifacts/windows-build' })
 New-Item -ItemType Directory -Force -Path $lib,$work | Out-Null
 
 $arguments = @('publish', 'src/ContextSift.Windows', '-c', 'Release', '-r', 'win-x64',
     '--self-contained', 'true', '-p:RuntimeFrameworkVersion=9.0.4', '-o', $out)
 if ($RestoreSource) { $arguments += "-p:RestoreSources=$RestoreSource" }
+$arguments += "-p:ContextSiftStoreBuild=$($StorePayload.IsPresent.ToString().ToLowerInvariant())"
 & dotnet @arguments
 
 if ($PdfDependencies) {
@@ -70,6 +72,10 @@ if (!(Test-Path -LiteralPath $runtime)) {
     & (Join-Path $JavaHome 'bin/jlink.exe') --add-modules java.desktop,java.logging --bind-services --strip-debug --no-header-files --no-man-pages --compress=zip-6 --output $runtime
 }
 Copy-Item -LiteralPath 'THIRD-PARTY.md' -Destination $out -Force
+if ($StorePayload) {
+    Write-Output $out
+    return
+}
 $csc = Join-Path $env:windir 'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
 $setupSource = Join-Path $PSScriptRoot 'Setup.cs'
 $project = [xml](Get-Content 'src/ContextSift.Windows/ContextSift.Windows.csproj' -Raw)

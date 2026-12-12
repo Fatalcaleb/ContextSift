@@ -4,6 +4,13 @@ namespace ContextSift.Windows;
 
 internal static class Program
 {
+    internal static bool UsesStoreUpdates { get; } =
+#if CONTEXTSIFT_STORE
+        true;
+#else
+        false;
+#endif
+
     [STAThread]
     private static int Main(string[] args)
     {
@@ -30,7 +37,8 @@ internal static class Program
         }
         else
         {
-            window.Loaded += async (_, _) => await window.CheckForUpdateOnStartupAsync();
+            if (!UsesStoreUpdates)
+                window.Loaded += async (_, _) => await window.CheckForUpdateOnStartupAsync();
             if (args is [var path] && System.IO.File.Exists(path))
                 window.Loaded += async (_, _) => await window.ImportFileAsync(path);
         }

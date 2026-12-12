@@ -8,6 +8,9 @@
     <ApplicationIcon>Assets/ContextSift.ico</ApplicationIcon>
     <StartupObject>ContextSift.Windows.Program</StartupObject>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(ContextSiftStoreBuild)' == 'true'">
+    <DefineConstants>$(DefineConstants);CONTEXTSIFT_STORE</DefineConstants>
+  </PropertyGroup>
   <ItemGroup><ProjectReference Include="../ContextSift.Core/ContextSift.Core.csproj" /></ItemGroup>
   <ItemGroup><Resource Include="Assets/ContextSift.ico" /></ItemGroup>
 </Project>
